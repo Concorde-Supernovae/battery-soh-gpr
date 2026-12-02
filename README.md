@@ -1,6 +1,7 @@
 # Battery State-of-Health Estimation with Gaussian Process Regression
 
 NASA Li-ion battery aging data (cells B0005, B0006, B0007, B0018), 636 discharge cycles.
+Built in October 2026, published December 2026.
 
 ## What it does
 1. Reads each cell's discharge cycles and computes **SOH = capacity / first-cycle capacity**.
@@ -55,6 +56,8 @@ Run: `SOH_DATA=<folder with .mat files> python3 -m pytest -q test_soh_pipeline.p
 - `test_soh_pipeline.py`: automated tests
 - `dashboard.py`: builds the dashboard
 - `soh_table.csv`, `results.csv`, `predictions.csv`: outputs
-- Data: NASA Prognostics Center of Excellence Li-ion battery aging dataset (public). The `.mat` files were taken from a public GitHub copy.
+- `soh_dashboard.html`: interactive Plotly dashboard (open in a browser)
+- Data: NASA Prognostics Center of Excellence (PCoE) Li-ion Battery Aging dataset (public). The `.mat` files are not included in this repo, download them from the NASA PCoE data repository.
 
+Install: `pip install -r requirements.txt`
 Run: `python3 soh_pipeline.py <folder-with-mat-files> <output-folder>` then `python3 dashboard.py <output-folder>`.
